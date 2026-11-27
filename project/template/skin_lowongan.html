@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Template daftar lowongan; ViewLowongan mengisi baris dan jumlah dari Presenter. -->
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daftar Lowongan Kerja</title>
+  <link rel="stylesheet" href="template/style.css" />
+</head>
+<body>
+  <!-- Tautan navigasi meminta front controller menampilkan tabel yang dipilih. -->
+  <div class="navbar">
+    <a href="index.php?tabel=kandidat">Kandidat</a>
+    <a href="index.php?tabel=lowongan">Lowongan</a>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h1>Daftar Lowongan Kerja</h1>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">No</th>
+              <th>Judul Lowongan</th>
+              <th>Deskripsi</th>
+              <th>Kategori</th>
+              <th class="col-actions">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Token diisi HTML baris yang dirakit Presenter dari objek Model. -->
+            {{TABLE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-bar">
+        <div class="total-count">
+          Total Lowongan: <strong>{{TOTAL_DATA}}</strong>
+        </div>
+        <div>
+          <a href="index.php?screen=add&amp;tabel=lowongan" class="btn btn-add">+ Tambah Lowongan</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

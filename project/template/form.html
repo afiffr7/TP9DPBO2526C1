@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Template form kandidat; ViewKandidat mengisi token, lalu browser mengirim POST ke index.php. -->
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Kandidat Karyawan</title>
+  <link rel="stylesheet" href="template/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>{{FORM_TITLE}}</h1>
+
+      <form class="form-grid" method="post" action="index.php">
+        <!-- Router menggunakan action dan tabel untuk memilih operasi Presenter yang tepat. -->
+        <input type="hidden" name="action" value="{{ACTION}}">
+        <input type="hidden" name="id" value="{{ID}}">
+        <input type="hidden" name="tabel" value="kandidat">
+
+        <div>
+          <label for="nama">Nama Kandidat</label>
+          <input id="nama" name="nama" type="text" placeholder="Nama lengkap kandidat" value="{{NAMA}}" required>
+        </div>
+
+        <div>
+          <label for="posisi">Posisi Dilamar</label>
+          <input id="posisi" name="posisi" type="text" placeholder="Misal: Backend Developer" value="{{POSISI}}" required>
+        </div>
+
+        <div>
+          <label for="domisili">Domisili</label>
+          <input id="domisili" name="domisili" type="text" placeholder="Misal: Bandung" value="{{DOMISILI}}" required>
+        </div>
+
+        <div>
+          <label for="skorTes">Skor Tes (0-100)</label>
+          <input id="skorTes" name="skorTes" type="number" min="0" max="100" step="1" value="{{SKOR_TES}}">
+        </div>
+
+        <div class="full">
+          <label for="pengalamanTahun">Pengalaman Kerja (Tahun)</label>
+          <input id="pengalamanTahun" name="pengalamanTahun" type="number" min="0" step="1" value="{{PENGALAMAN_TAHUN}}">
+        </div>
+
+        <div class="full actions">
+          <a href="index.php?tabel=kandidat" class="btn btn-muted">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

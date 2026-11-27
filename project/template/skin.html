@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- Template daftar kandidat: token baris dan jumlah diisi View setelah disiapkan Presenter. -->
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daftar Kandidat Karyawan</title>
+  <link rel="stylesheet" href="template/style.css" />
+</head>
+<body>
+  <!-- Navigasi mengganti konteks tabel melalui request GET ke front controller. -->
+  <div class="navbar">
+    <a href="index.php?tabel=kandidat">Kandidat</a>
+    <a href="index.php?tabel=lowongan">Lowongan</a>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h1>Daftar Kandidat Karyawan</h1>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-id">No</th>
+              <th>Nama</th>
+              <th>Posisi Dilamar</th>
+              <th>Domisili</th>
+              <th>Skor Tes</th>
+              <th>Pengalaman</th>
+              <th class="col-actions">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Presenter membentuk baris kandidat dan View menyisipkannya di token ini. -->
+            {{TABLE_ROWS}}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer-bar">
+        <div class="total-count">
+          Total Kandidat: <strong>{{TOTAL_DATA}}</strong>
+        </div>
+        <div>
+          <a href="index.php?screen=add&amp;tabel=kandidat" class="btn btn-add">+ Tambah Kandidat</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

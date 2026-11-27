@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Template form lowongan; ViewLowongan mengisi token untuk tambah atau ubah data. -->
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Form Lowongan Kerja</title>
+  <link rel="stylesheet" href="template/style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>{{FORM_TITLE}}</h1>
+
+      <form class="form-grid" method="post" action="index.php">
+        <!-- Front controller membaca action dan tabel, lalu meneruskan request ke PresenterLowongan. -->
+        <input type="hidden" name="action" value="{{ACTION}}">
+        <input type="hidden" name="id" value="{{ID}}">
+        <input type="hidden" name="tabel" value="lowongan">
+
+        <div class="full">
+          <label for="judul">Judul Lowongan</label>
+          <input id="judul" name="judul" type="text" placeholder="Misal: Backend Developer" value="{{JUDUL}}" required>
+        </div>
+
+        <div class="full">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi" required>{{DESKRIPSI}}</textarea>
+        </div>
+
+        <div class="full">
+          <label for="kategori">Kategori</label>
+          <input id="kategori" name="kategori" type="text" placeholder="Misal: Teknologi Informasi" value="{{KATEGORI}}" required>
+        </div>
+
+        <div class="full actions">
+          <a href="index.php?tabel=lowongan" class="btn btn-muted">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
